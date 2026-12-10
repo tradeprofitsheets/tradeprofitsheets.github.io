@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Markup vs. Margin &amp; Labor Rate Calculator (Free)</title>
+<meta name="description" content="Free calculator for contractors: convert markup to margin, find the price for a target margin, and work out an hourly labor rate that covers burden, overhead and profit.">
+<style>
+  :root { --navy:#1F3A5F; --teal:#3E8E7E; --ink:#1d2733; --soft:#F3F6F9; --line:#dde3ea; --input:#FFF8E1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--soft); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px; }
+  header .wrap, main { max-width:860px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:28px; line-height:1.2; }
+  header p { margin:0; opacity:.9; }
+  main { padding:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin:18px 0; }
+  h2 { color:var(--navy); margin:0 0 4px; font-size:20px; }
+  .hint { color:#5b6878; font-size:14px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:1fr 160px; gap:8px 14px; align-items:center; max-width:520px; }
+  label { font-size:15px; }
+  input { width:100%; padding:8px 10px; font-size:16px; border:1px solid #cfd7e1; border-radius:6px; background:var(--input); text-align:right; }
+  output { display:block; padding:8px 10px; font-size:16px; font-weight:700; text-align:right; background:var(--soft); border-radius:6px; }
+  .note { margin-top:12px; font-size:14px; color:#3c4a5a; background:#E8F4F2; border-radius:6px; padding:10px 12px; }
+  .cta { background:#fff; border:2px solid var(--teal); }
+  .cta a { display:inline-block; margin-top:10px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; padding:10px 16px; border-radius:6px; }
+  footer { max-width:860px; margin:0 auto; padding:10px 20px 40px; font-size:13px; color:#5b6878; }
+  @media (max-width:560px) { .grid { grid-template-columns:1fr 130px; } h1 { font-size:23px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Markup vs. Margin &amp; Labor Rate Calculator for Contractors</h1>
+  <p>Free. Nothing to sign up for. Your numbers stay in your browser.</p>
+</div></header>
+<main>
+
+<section class="card">
+  <h2>1. Price from cost and markup</h2>
+  <p class="hint">Markup is a percentage of your cost. Margin is a percentage of the selling price. They're not the same.</p>
+  <div class="grid">
+    <label for="c1">Your cost ($)</label><input id="c1" type="number" value="1000" min="0" step="any">
+    <label for="m1">Markup on cost (%)</label><input id="m1" type="number" value="25" step="any">
+    <span>Selling price</span><output id="p1"></output>
+    <span>Gross profit</span><output id="g1"></output>
+    <span>That's a margin of</span><output id="mg1"></output>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Price needed for a target margin</h2>
+  <p class="hint">If you want to keep a set share of every dollar the client pays, start here.</p>
+  <div class="grid">
+    <label for="c2">Your cost ($)</label><input id="c2" type="number" value="1000" min="0" step="any">
+    <label for="t2">Target margin (%)</label><input id="t2" type="number" value="25" min="0" max="99.9" step="any">
+    <span>Selling price</span><output id="p2"></output>
+    <span>Markup you need on cost</span><output id="mk2"></output>
+  </div>
+  <div class="note" id="n2"></div>
+</section>
+
+<section class="card">
+  <h2>3. Hourly labor rate builder</h2>
+  <p class="hint">What to charge per hour so wages, payroll costs, overhead and profit are all covered.</p>
+  <div class="grid">
+    <label for="w3">Base wage per hour ($)</label><input id="w3" type="number" value="30" min="0" step="any">
+    <label for="b3">Labor burden: payroll taxes, insurance, benefits (%)</label><input id="b3" type="number" value="30" min="0" step="any">
+    <label for="o3">Yearly overhead: rent, truck, phone, software ($)</label><input id="o3" type="number" value="36000" min="0" step="any">
+    <label for="h3">Billable hours per year, whole crew</label><input id="h3" type="number" value="3000" min="1" step="any">
+    <label for="pm3">Target profit, margin on the rate (%)</label><input id="pm3" type="number" value="15" min="0" max="99.9" step="any">
+    <span>Burdened labor cost / hour</span><output id="bl3"></output>
+    <span>Overhead share / hour</span><output id="oh3"></output>
+    <span>Break-even rate / hour</span><output id="be3"></output>
+    <span>Rate to charge / hour</span><output id="r3"></output>
+  </div>
+</section>
+
+<section class="card cta">
+  <h2>Want this for every job?</h2>
+  <p>The <b>Contractor Estimate &amp; Job Profit Workbook</b> puts these numbers to work: estimates from your own price
+  book, change orders, invoices with payments and balance due, budget vs. actual cost on every job, and monthly profit.
+  Excel and Google Sheets, one-time purchase, no subscription.</p>
+  <a href="https://tradeprofitsheets.gumroad.com/l/contractor-job-profit-workbook" rel="noopener">See the workbook</a>
+  <p style="font-size:13px;color:#5b6878;margin-top:10px">Disclosure: we made this calculator and we sell the workbook.</p>
+</section>
+
+</main>
+<footer>
+  These calculators are for estimating only and are not tax, legal or accounting advice. Round and check your numbers before quoting.
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const usd = v => isFinite(v) ? v.toLocaleString("en-US", {style:"currency", currency:"USD"}) : "—";
+const pct = v => isFinite(v) ? (v * 100).toFixed(1) + "%" : "—";
+function calc() {
+  const c1 = num("c1"), m1 = num("m1") / 100, p1 = c1 * (1 + m1);
+  $("p1").value = usd(p1); $("g1").value = usd(p1 - c1); $("mg1").value = p1 ? pct((p1 - c1) / p1) : "—";
+
+  const c2 = num("c2"), t2 = num("t2") / 100;
+  if (t2 >= 1) { $("p2").value = "—"; $("mk2").value = "—"; $("n2").textContent = "Margin must be under 100%."; }
+  else {
+    const p2 = c2 / (1 - t2);
+    $("p2").value = usd(p2); $("mk2").value = c2 ? pct(p2 / c2 - 1) : "—";
+    $("n2").textContent = `A ${(t2 * 100).toFixed(1).replace(/\.0$/, "")}% margin needs a ${c2 ? ((p2 / c2 - 1) * 100).toFixed(1) : "—"}% markup, not ${(t2 * 100).toFixed(1).replace(/\.0$/, "")}%.`;
+  }
+
+  const bl = num("w3") * (1 + num("b3") / 100), oh = num("o3") / Math.max(num("h3"), 1), be = bl + oh, pm = num("pm3") / 100;
+  $("bl3").value = usd(bl); $("oh3").value = usd(oh); $("be3").value = usd(be);
+  $("r3").value = pm < 1 ? usd(be / (1 - pm)) : "—";
+}
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
